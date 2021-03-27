@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+	<head>
+	    <meta content="text/html;charset=utf-8" http-equiv="Content-Type">
+		<meta content="utf-8" http-equiv="encoding">
+
+		<title> Netork Generator</title>
+
+		<script src="form_handler.js"></script>
+
+		<script src="scripts/js/graph.js"></script>
+
+		<!-- Step 1. Convert everything to a php template.
+
+	  		 Step 2. Use Javascript to handle all of the database
+			 API querying
+
+			 Step 3. Use PHP/maybe Python for the database manipulation and logic
+
+			 Step 4. Use that network library in javascript to render the .JSON file -->
+
+	</head>
+
+	<body>
+		<p>Here's a thing</p>
+
+		<p id="demo"><p>
+
+		<div id="userinput">
+			<table id="data_table">
+				<tr>
+					<th id="drugs">Drug</th>
+					<th id="molecules">Biomolecule</th>
+					<th id="interactions">Interaction Type</th>
+				</tr>
+
+				<script>table_gen();</script>
+		</table>
+		</div>
+
+		<input type="button" onclick="validate()" value="Submit Query">
+
+
+
+	</body>
+</html>
