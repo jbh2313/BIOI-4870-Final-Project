@@ -61,7 +61,6 @@ function validate()
 	// 'query' object after the checkmark boxes are filtered.
 	var selection = Object.fromEntries(Object.entries(query).map(([key, value]) => [key, value.filter(elem => document.getElementById(elem).checked)]));
 
-		
 	selectionLen = Object.values(selection).filter(value => value.length > 0).length;
 	queryLen = Object.values(query).filter(value => value.length > 0).length;
 
