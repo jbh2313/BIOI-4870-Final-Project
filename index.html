@@ -6,27 +6,46 @@
 
 		<title> Netork Generator</title>
 
-		<script src="form_handler.js"></script>
+        <!--Dependencies. The "data_handler.js" file is the main front-end.
+            The "cytoscape.js" file is a dependency to use the network graph
+            plugin "cytoscape.js" -->
+		<script src="data_handler.js"></script>
+        <script src="cytoscape.min.js"></script>
 
-		<script src="scripts/js/graph.js"></script>
-
-		<!-- Step 1. Convert everything to a php template.
-
-	  		 Step 2. Use Javascript to handle all of the database
-			 API querying
-
-			 Step 3. Use PHP/maybe Python for the database manipulation and logic
-
-			 Step 4. Use that network library in javascript to render the .JSON file -->
+        <!-- Style for Cytoscape.js container -->
+        <style>
+            #cy {
+                width: 100%;
+                height: 100%;
+                position: absolute;
+                top: 0px;
+                left: 0px;
+            }
+        </style>
 
 	</head>
 
 	<body>
-		<p>Here's a thing</p>
 
-		<p id="demo"><p>
+        <!-- User selection div -->
+		<div id="userselect">
+            <h3>
+                Welcome to the Online Multi-Omic Network Generator (Alpha 0.1)!
+            </h3>
+            <p>
+                Please select desired drug(s), biomolecule, and interaction
+                type. The website will return a graph network with
+                specified biomolecules and their interactions. The
+                biomolecules are all somehow linked to the chosen drug(s) in
+                scientific literature. Select at least one item from each
+                category.
+                <br>
+                WARNING: Selecting multiple items from a category will
+                increase the response time from the server.
+            </p>
 
-		<div id="userinput">
+            <!-- This table is dynamically filled out by the front in in
+            data_handler.js -->
 			<table id="data_table">
 				<tr>
 					<th id="drugs">Drug</th>
@@ -35,10 +54,11 @@
 				</tr>
 
 				<script>table_gen();</script>
-		</table>
+            </table>
+
+            <input type="button" onclick="validate()" value="Submit Query">
 		</div>
 
-		<input type="button" onclick="validate()" value="Submit Query">
 
 
 
